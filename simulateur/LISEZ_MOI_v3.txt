@@ -1,0 +1,36 @@
+SIMULATEUR v3 (29/11) - a mettre dans C:\babyfoot_ia\v3 (a cote de v2 et du dossier venv)
+=========================================================================================
+
+CE QUI CHANGE PAR RAPPORT A LA v2
+ 1. Rotation du robot limitee comme la vraie table : butee a 90 deg, angles vises +-85 deg.
+    Plus de tour complet. Frappe = pied arme a -80 deg puis balayage jusqu'a +75 deg
+    (exactement comme frappes.py). Balle derriere le pied : plus de tir possible, mais le
+    milieu et l'attaque peuvent faire une RELANCE vers l'arriere (passe a la barre de derriere).
+    Pied pose sur la balle : il se leve au-dessus, la barre se decale pour passer a cote de la
+    balle, s'arme, se realigne et frappe.
+ 2. Vitesse de rotation propre a chaque barre (mesuree le 25/11 au contact) :
+    gardien ~1300 deg/s, defense ~1500, milieu ~1450, attaque ~1650.
+ 3. Penalites quand une barre bouge alors que la balle est loin d'elle (translation, rotation,
+    changements de sens). Pres de la balle, ou quand la balle arrive sur elle, bouger ne coute
+    presque rien. Reglages : config_entrainement.json, rubrique "mouvement".
+ 4. Reparation de l'IA v2 (voir outils_recentrer.py) : pendant l'entrainement v2, le bruit
+    d'exploration etait monte a ~8000 (au lieu de ~0,5). Resultat : les sorties de l'IA etaient
+    enormes (10 a 200 au lieu de -1..+1), donc des barres en "tout ou rien" (un bout de la
+    course ou l'autre), et l'apprentissage ne progressait plus. modeles_v3\depart_v2.zip est
+    l'IA v2 reparee (memes resultats, sorties remises a la bonne taille). Le bruit est
+    maintenant borne pendant l'entrainement (ppo : std_min / std_max, ent_coef = 0).
+
+A LANCER
+  20_NUIT_entrainement_v3.bat   le soir : tests, mesure de depart, ~120 M de pas (7-8 h),
+                                mesures, puis export -> ia_babyfoot.npz pour le Pi.
+                                Relance une autre nuit : l'IA continue depuis modeles_v3\meilleure_ia.zip
+  14_courbes_tensorboard.bat    suivre en direct : eval/diff_par_point (buts) et
+                                eval/mm_loin_par_point (mouvements inutiles, doit baisser)
+  6_essai_entrainement_10min.bat  essai court si tu veux verifier que tout marche
+  12_voir_ia.bat                regarder l'IA jouer (fenetre)
+  19_exporter_ia_pour_le_pi.bat refaire l'export a la main
+
+RESULTATS
+  suivi_v3.csv : une ligne par mesure. diff_par_point = (buts marques - encaisses) / point,
+  mm_loin_par_point = mm parcourus par les barres loin de la balle, par point.
+  Au depart (IA v2 reparee) : environ +0,25 par point contre les regles, ~4500 mm loin par point.

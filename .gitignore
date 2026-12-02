@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Copies de securite laissees par les patchs
+*.avant_*
+*.precedent
+
+# Donnees produites a chaque partie / calibration du jour
+raspberry/journal.csv
+raspberry/fond_terrain.npz
+raspberry/verif_joueurs_*.jpg
+raspberry/*.mp4
+raspberry/*.h264
+
+# Musiques et sons (droits d'auteur, taille)
+raspberry/musique/*.mp3
+raspberry/memes/*.mp3
+
+# Simulateur : modeles et journaux d'entrainement (tres gros)
+simulateur/modeles*/
+simulateur/journal_tb*/
+simulateur/*.zip
+simulateur/suivi*.csv

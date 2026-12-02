@@ -1,0 +1,23 @@
+ENTRAINEMENT v3.3 (02/12) - BARRIERES - a copier dans J:\babyfoot_ia\pc_simulation_v3\v3 (remplacer)
+=====================================================================================================
+
+FICHIERS : gestes.py, environnement.py, entrainer.py, config_entrainement.json
+           + 23_ENTRAINEMENT_v3_3_barrieres.bat
+
+1. BARRIERES (regles dures, gestes.Barrieres, le meme code tournera sur le Pi)
+   - barre LOIN de la balle : pieds verticaux, et position de DEFENSE imposee : un joueur se met
+     sur la ligne balle -> centre de notre but (si la barre est entre la balle et notre but),
+     sinon la barre ne bouge pas. Vitesse limitee (400 mm/s), zone morte 15 mm : plus
+     d'allers-retours ni de rotations pour rien, quoi que demande l'IA.
+   - gestes refuses quand la balle est loin de toutes les barres (plus de rafales d'"arret").
+   - l'IA ne decide plus que pour les barres proches de la balle.
+   Reglages : config_entrainement.json, rubrique "barrieres" (actif, seuil_loin...).
+2. RECOMPENSES : penalites de mouvement baissees de ~35 % (le calme est impose),
+   petit bonus permanent pour chaque tir cadre, et la "meilleure IA" est choisie en comptant
+   les buts 2 fois plus que les penalites.
+3. Bruit d'exploration de depart 0,25 (au lieu de 0,40) : moins de casse au debut.
+
+ESSAI SUR L'ANCIENNE IA v2, 150 points : avec les barrieres, rotations loin de la balle -79 %,
+deplacements -59 %, allers-retours -42 %, et MOINS de buts encaisses (9 au lieu de 24).
+
+A LANCER : 23_ENTRAINEMENT_v3_3_barrieres.bat, fenetre au premier plan.

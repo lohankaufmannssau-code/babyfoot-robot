@@ -1,0 +1,29 @@
+{
+    "defense": {
+        "niveau_appuye": 1,
+        "niveau_dir_eloigne": 0,
+        "course_pas": 670,
+        "pas_par_mm": 2.5,
+        "accel": 20000,
+        "v_max": null
+    },
+    "milieu": {
+        "niveau_appuye": 1,
+        "niveau_dir_eloigne": 0,
+        "course_pas": 270,
+        "pas_par_mm": 2.5,
+        "accel": 20000,
+        "v_max": null
+    },
+    "attaque": {
+        "niveau_appuye": 1,
+        "niveau_dir_eloigne": 0,
+        "course_pas": 450,
+        "pas_par_mm": 2.5,
+        "accel": 15000,
+        "v_max": 1800
+    },
+    "gardien": {
+        "accel": 25000
+    }
+}

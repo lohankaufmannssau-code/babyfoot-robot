@@ -1,0 +1,227 @@
+{
+  "_lisez_moi": [
+    "Réglages de l'entraînement v3. Les changer ne demande JAMAIS de repartir de zéro :",
+    "on reprend l'IA existante (l'interface 64 entrées / 16 sorties ne bouge pas).",
+    "Règle : un seul changement à la fois, mesuré avec evaluer.py."
+  ],
+  "recompenses": {
+    "but_marque": 1.0,
+    "but_encaisse": -1.5,
+    "arret_tir_cadre": 0.2,
+    "tir_cadre": 0.1,
+    "passe": 0.08,
+    "blocage": 0.03,
+    "avance_terrain_complet": 0.3,
+    "frappe": 0.0,
+    "_": "tout sauf les buts est un 'bonus' de démarrage, multiplié par le facteur bonus de l'étape",
+    "avance_permanente": 0.1,
+    "renvoi_arriere": 0.15,
+    "renvoi_v_mm_s": 150.0,
+    "_v32": "v3.2 : avance_permanente = petite récompense quand la balle avance (jamais multipliée par le bonus) ; renvoi_arriere = pénalité quand un de nos pieds renvoie vers notre but une balle qui avançait (plus vite que renvoi_v_mm_s)",
+    "tir_cadre_permanent": 0.05,
+    "_v33": "v3.3 : tir_cadre_permanent = petit bonus à chaque tir cadré, jamais multiplié par le bonus d'étape (garder l'IA offensive)"
+  },
+  "mouvement": {
+    "_": "v3 : pénalités contre les mouvements inutiles des barres du robot (jamais multipliées par le bonus). Poids d'une barre : part_pres quand la balle est à moins de pres_mm de sa ligne (ou y arrive dans moins de arrivee_s), 1 quand elle est à plus de loin_mm.",
+    "translation_par_100mm": 0.004,
+    "rotation_par_90deg": 0.004,
+    "aller_retour": 0.0025,
+    "aller_retour_mm_s": 60.0,
+    "part_pres": 0.1,
+    "part_pres_aller_retour": 0.3,
+    "pres_mm": 110.0,
+    "loin_mm": 330.0,
+    "arrivee_s": 0.5,
+    "geste": 0.006,
+    "part_pres_geste": 0.2,
+    "_v32": "v3.2 (01/12) : x1,5 translation, x3 rotation, x2 allers-retours, + coût par geste lancé (0,2 x près de la balle, plein loin) : sur la table l'IA tournait et lançait des gestes sans arrêt",
+    "_v33": "v3.3 : pénalités baissées d'environ 35 % (les barrières imposent déjà le calme loin de la balle)"
+  },
+  "reseau": [
+    256,
+    256
+  ],
+  "ppo": {
+    "n_steps": 1024,
+    "batch_size": 4096,
+    "n_epochs": 5,
+    "gamma": 0.995,
+    "gae_lambda": 0.95,
+    "ent_coef": 0.0,
+    "_ent_coef": "v3 : 0 (en v2, 0,005 faisait monter le bruit d'exploration sans fin : écart-type ~8000 au lieu de ~0,5, et l'IA n'apprenait plus)",
+    "std_depart": 0.4,
+    "std_min": 0.05,
+    "std_max": 0.8,
+    "_std": "v3 : écart-type du bruit d'exploration (sorties entre -1 et +1) remis à std_depart à la reprise, puis gardé entre std_min et std_max",
+    "clip_range": 0.2,
+    "target_kl": 0.015,
+    "lr_depart": 0.0003,
+    "lr_fin_fraction": 0.1
+  },
+  "etapes": {
+    "1": {
+      "nom": "Bases",
+      "pas": 60000000,
+      "adversaire": "regles",
+      "niveau": [
+        0.6,
+        0.6
+      ],
+      "difficulte": [
+        0.0,
+        0.0
+      ],
+      "bonus": [
+        1.0,
+        1.0
+      ],
+      "auto_jeu": 0.0,
+      "passage": "bat les règles : différence par point > référence (+0,08) au test standard"
+    },
+    "2": {
+      "nom": "Robustesse",
+      "pas": 100000000,
+      "adversaire": "regles",
+      "niveau": [
+        0.3,
+        1.0
+      ],
+      "difficulte": [
+        0.0,
+        1.0
+      ],
+      "bonus": [
+        1.0,
+        1.0
+      ],
+      "auto_jeu": 0.0,
+      "passage": "bat les règles à tous les niveaux (test robustesse)"
+    },
+    "3": {
+      "nom": "Auto-jeu",
+      "pas": 150000000,
+      "adversaire": "auto",
+      "niveau": [
+        0.3,
+        1.0
+      ],
+      "difficulte": [
+        1.0,
+        1.0
+      ],
+      "bonus": [
+        1.0,
+        0.0
+      ],
+      "auto_jeu": 0.8,
+      "adversaires_gardes": 8,
+      "nouvel_adversaire_tous_les": 5000000,
+      "passage": "bat sa version précédente (test progrès > 50 %)"
+    },
+    "4": {
+      "nom": "v3 : butée ±85°, vrais moteurs, barres calmes",
+      "pas": 120000000,
+      "adversaire": "regles + auto",
+      "niveau": [
+        0.3,
+        1.0
+      ],
+      "difficulte": [
+        0.5,
+        1.0
+      ],
+      "bonus": [
+        0.3,
+        0.0
+      ],
+      "auto_jeu": 0.4,
+      "adversaires_gardes": 8,
+      "nouvel_adversaire_tous_les": 10000000,
+      "lr_depart": 0.0002,
+      "lr_fin_fraction": 0.3,
+      "nouvel_optimiseur": true,
+      "passage": "fait au moins aussi bien que l'IA v2 au test standard v3, avec beaucoup moins de mm parcourus loin de la balle"
+    },
+    "5": {
+      "nom": "v3.2 : barres plus calmes, plus de renvoi vers notre but",
+      "pas": 700000000,
+      "adversaire": "regles + auto",
+      "niveau": [
+        0.3,
+        1.0
+      ],
+      "difficulte": [
+        0.7,
+        1.0
+      ],
+      "bonus": [
+        0.15,
+        0.0
+      ],
+      "auto_jeu": 0.4,
+      "adversaires_gardes": 8,
+      "nouvel_adversaire_tous_les": 20000000,
+      "lr_depart": 0.00015,
+      "lr_fin_fraction": 0.3,
+      "nouvel_optimiseur": true,
+      "passage": "au moins aussi bien que l'étape 4 au test standard, avec moins de degrés et de gestes loin de la balle, et ~0 renvoi par point"
+    },
+    "6": {
+      "nom": "v3.3 : barrières (calme imposé) + buts",
+      "pas": 500000000,
+      "adversaire": "regles + auto",
+      "niveau": [
+        0.3,
+        1.0
+      ],
+      "difficulte": [
+        0.7,
+        1.0
+      ],
+      "bonus": [
+        0.1,
+        0.0
+      ],
+      "auto_jeu": 0.4,
+      "adversaires_gardes": 8,
+      "nouvel_adversaire_tous_les": 20000000,
+      "lr_depart": 0.00012,
+      "lr_fin_fraction": 0.3,
+      "nouvel_optimiseur": true,
+      "std_depart": 0.25,
+      "passage": "diff/point au test standard >= 0,25 avec le calme de la v3.2 (barrières)"
+    }
+  },
+  "_etapes": "difficulte et bonus : [début, fin] de l'étape, variation linéaire ; niveau : plage tirée au hasard à chaque point ; auto_jeu : part des points joués contre elle-même (ou une ancienne version)",
+  "evaluation": {
+    "tous_les_pas": 5000000,
+    "points_pendant_entrainement": 200,
+    "standard": {
+      "niveau": 0.6,
+      "points": 500
+    },
+    "robustesse": {
+      "niveaux": [
+        0.3,
+        0.6,
+        0.9
+      ],
+      "points": 300
+    },
+    "progres": {
+      "points": 500
+    },
+    "poids_penalite_score": 0.5
+  },
+  "barrieres": {
+    "actif": true,
+    "seuil_loin": 0.75,
+    "geste_f_max": 0.6,
+    "v_max_loin_mm_s": 400.0,
+    "zone_morte_mm": 15.0,
+    "pres_mm": 110.0,
+    "loin_mm": 330.0,
+    "arrivee_s": 0.5,
+    "_info": "v3.3 : règles DURES (gestes.Barrieres, aussi sur le Pi) : barre loin de la balle = pieds verticaux + défense calme sur la ligne balle -> notre but, vitesse limitée ; gestes refusés si la balle est loin de toutes les barres"
+  }
+}

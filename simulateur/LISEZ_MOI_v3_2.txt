@@ -1,0 +1,25 @@
+ENTRAINEMENT v3.2 (01/12) - a copier dans J:\babyfoot_ia\pc_simulation_v3\v3 (remplacer)
+==========================================================================================
+
+FICHIERS MODIFIES : gestes.py, environnement.py, entrainer.py, config_entrainement.json,
+tests_gestes.py + nouveau 22_ENTRAINEMENT_v3_2.bat
+
+CE QUI CHANGE
+ 1. Balle qui arrive DE DERRIERE un joueur (elle avance vers lui) :
+    - avant : le tir etait "impossible" ou, pour le milieu/l'attaque, une RELANCE vers l'arriere
+      -> la balle repartait vers notre but ;
+    - maintenant : si elle est encore assez loin, le pied s'arme tout de suite vers l'arriere
+      (il est au-dessus d'elle, elle passe dessous), puis frappe vers l'avant quand elle arrive.
+      Trop pres pour armer : le pied se leve vers l'AVANT (la balle passe dessous), la barre se
+      decale, le pied s'arme a cote de la balle, se realigne et frappe. Plus jamais de relance
+      d'une balle qui avance.
+ 2. Recompenses :
+    - penalite quand un de nos pieds renvoie vers notre but une balle qui avancait (0,15) ;
+    - petite recompense permanente quand la balle avance (avant, elle tombait a 0) ;
+    - mouvements loin de la balle plus chers : translation x1,5, ROTATION x3, allers-retours x2 ;
+    - chaque geste lance coute un peu (beaucoup plus quand la balle est loin de la barre).
+ 3. Nouvelles courbes TensorBoard : eval/renvois_par_point, eval/gestes_par_point,
+    eval/deg_loin_par_point (doivent baisser), eval/diff_par_point (doit rester >= 0,25).
+
+A LANCER : 22_ENTRAINEMENT_v3_2.bat (ecran allume). Ctrl+C a tout moment, puis
+19_exporter_ia_pour_le_pi.bat. Pour le Pi : ia_babyfoot.npz + gestes.py (dans codev5/simu/).

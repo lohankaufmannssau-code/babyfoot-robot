@@ -1,0 +1,104 @@
+{
+  "source": "CAO Creo TABLE_ENSEMBLE_ASM.stp (2026-11-06), repère : X le long du terrain (0 = ligne de but ROBOT), Y en travers (0 = bande côté moteurs)",
+  "terrain": {
+    "longueur_mm": 1045.0,
+    "largeur_mm": 585.0,
+    "hauteur_axe_barres_mm": 64.0
+  },
+  "buts": {
+    "largeur_mm": 176.0,
+    "y_min_mm": 204.5,
+    "y_max_mm": 380.5,
+    "hauteur_mm": 56.0,
+    "profondeur_poche_mm": 55.6
+  },
+  "balle": {
+    "diametre_mm": 35.0,
+    "masse_g": 17.0,
+    "remarque": "liège standard (non modélisée dans la CAO, valeurs typiques)"
+  },
+  "joueur": {
+    "largeur_y_mm": 35.0,
+    "epaisseur_x_mm": 23.1,
+    "pied_sous_axe_mm": 59.0,
+    "tete_au_dessus_axe_mm": 35.0,
+    "garde_au_sol_mm": 5.0
+  },
+  "barres": {
+    "robot": {
+      "gardien": {
+        "x_mm": 62.75,
+        "joueurs_y_mm": [
+          292.4
+        ],
+        "course_mm": 200
+      },
+      "defense": {
+        "x_mm": 194.25,
+        "joueurs_y_mm": [
+          171.0,
+          414.0
+        ],
+        "course_mm": 268
+      },
+      "milieu": {
+        "x_mm": 457.25,
+        "joueurs_y_mm": [
+          86.5,
+          193.5,
+          292.5,
+          391.5,
+          498.5
+        ],
+        "course_mm": 108
+      },
+      "attaque": {
+        "x_mm": 719.25,
+        "joueurs_y_mm": [
+          123.75,
+          296.75,
+          461.25
+        ],
+        "course_mm": 180
+      }
+    },
+    "humain": {
+      "attaque": {
+        "x_mm": 325.75,
+        "joueurs_y_mm": [
+          123.75,
+          288.25,
+          461.25
+        ]
+      },
+      "milieu": {
+        "x_mm": 587.75,
+        "joueurs_y_mm": [
+          86.5,
+          193.5,
+          292.5,
+          391.5,
+          498.5
+        ]
+      },
+      "defense": {
+        "x_mm": 850.75,
+        "joueurs_y_mm": [
+          171.0,
+          414.0
+        ]
+      },
+      "gardien": {
+        "x_mm": 982.25,
+        "joueurs_y_mm": [
+          292.6
+        ]
+      }
+    }
+  },
+  "remarques": [
+    "joueurs_y_mm = position dans la CAO (barre au milieu de sa course) ; ecarts entre joueurs = valeurs fixes",
+    "course_mm = courses mesurees sur les moteurs (reglages_axes.json : pas / 2,5)",
+    "la calibration camera (calibration_terrain.json) donne 1050 x 587 mm : coherent a 0,5 % pres"
+  ]
+}

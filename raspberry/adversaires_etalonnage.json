@@ -1,0 +1,15 @@
+{
+ "inverser": false,
+ "decalages_x": {
+  "attaque adv.": 3.0,
+  "milieu adv.": -3.0,
+  "defense adv.": -30.0,
+  "gardien adv.": 18.0
+ },
+ "contrastes": {
+  "attaque adv.": 30.404762268066406,
+  "milieu adv.": 9.888094902038574,
+  "defense adv.": 19.46428680419922,
+  "gardien adv.": 75.80357360839844
+ }
+}

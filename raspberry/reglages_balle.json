@@ -1,0 +1,11 @@
+{
+    "exposition": 6000,
+    "h_min": 5,
+    "h_max": 30,
+    "s_min": 20,
+    "s_max": 255,
+    "v_min": 60,
+    "v_max": 255,
+    "sombre": 0,
+    "neon": 0
+}

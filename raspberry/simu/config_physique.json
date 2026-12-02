@@ -1,0 +1,67 @@
+{
+  "_lisez_moi": [
+    "Réglages de la physique du simulateur v3. Unités : mm, s, rad.",
+    "Une mesure faite sur la vraie table remplace la valeur ici, sans toucher au code ni à l'IA :",
+    "mettre 'mesure': true pour qu'elle varie peu pendant l'entraînement.",
+    "variation : [min, max] tirés au hasard à chaque point quand la difficulté est complète.",
+    "La géométrie (terrain, buts, barres, joueurs) vient de table_babyfoot.json (CAO)."
+  ],
+  "simulation": {
+    "dt": 0.001,
+    "frequence_commande_hz": 56,
+    "duree_max_point_s": 20.0,
+    "balle_morte_s": 2.0
+  },
+  "balle": {
+    "masse_g":              {"valeur": 17.0,   "mesure": false, "variation": [15.0, 20.0]},
+    "deceleration_mm_s2":   {"valeur": 300.0,  "mesure": false, "variation": [180.0, 500.0]},
+    "vitesse_max_mm_s":     {"valeur": 9000.0, "mesure": false, "variation": [9000.0, 9000.0]},
+    "pente_max_mm_s2":      {"valeur": 40.0,   "mesure": false, "variation": [0.0, 80.0]}
+  },
+  "contacts": {
+    "restitution_bande":    {"valeur": 0.70, "mesure": false, "variation": [0.55, 0.85]},
+    "restitution_joueur":   {"valeur": 0.55, "mesure": false, "variation": [0.40, 0.70]},
+    "restitution_blocage":  {"valeur": 0.10, "mesure": false, "variation": [0.0, 0.25]},
+    "pente_blocage":        {"valeur": 0.40, "mesure": false, "variation": [0.30, 0.55],
+                             "_": "le pied bloque la balle quand il appuie dessus par le haut : composante verticale de la normale de contact au-delà de cette valeur (0,4 = contact 24° au-dessus du centre de la balle)"},
+    "vitesse_max_blocage_mm_s": {"valeur": 1500.0, "mesure": false, "variation": [1000.0, 2200.0],
+                             "_": "une balle qui arrive plus vite que ça sur un pied incliné rebondit au lieu d'être amortie"},
+    "adherence_blocage_mm_s2": {"valeur": 300000.0, "mesure": false, "variation": [150000.0, 600000.0],
+                             "_": "accélération maximale qu'un pied qui appuie peut donner à la balle avant qu'elle glisse (adhérence x force du moteur calé / masse de la balle)"}
+  },
+  "robot": {
+    "translation_v_max_mm_s":  {"valeur": 1400.0,  "mesure": true,  "variation": [1150.0, 1400.0]},
+    "translation_a_max_mm_s2": {"valeur": 16000.0, "mesure": true,  "variation": [11000.0, 16000.0]},
+    "rotation_w_max_rad_s":    {"valeur": 25.0,    "mesure": true,  "variation": [21.0, 29.0],
+                                "_": "v3 : valeur par défaut, remplacée par celles de chaque barre ci-dessous"},
+    "rotation_w_max_gardien_rad_s": {"valeur": 22.7, "mesure": false, "variation": [19.5, 25.5],
+                                "_": "mesuré le 25/11 (test_frappe) : ~1300°/s au contact"},
+    "rotation_w_max_defense_rad_s": {"valeur": 26.2, "mesure": false, "variation": [22.5, 29.5],
+                                "_": "~1500°/s au contact"},
+    "rotation_w_max_milieu_rad_s":  {"valeur": 25.3, "mesure": false, "variation": [21.5, 28.5],
+                                "_": "~1450°/s au contact"},
+    "rotation_w_max_attaque_rad_s": {"valeur": 28.8, "mesure": false, "variation": [24.5, 32.0],
+                                "_": "~1650°/s au contact (le moteur le plus rapide)"},
+    "rotation_a_max_rad_s2":   {"valeur": 700.0,   "mesure": false, "variation": [450.0, 1100.0],
+                                "_": "v3 : balayage -80° -> 0° en ~0,07 s + latence ; frein mesuré ~520 rad/s²"},
+    "rotation_butee_deg":      {"valeur": 90.0,    "mesure": true,
+                                "_": "v3 : butée mécanique (la bague rentrerait dans la courroie)"},
+    "rotation_angle_max_deg":  {"valeur": 85.0,    "mesure": true,
+                                "_": "v3 : angle visé maxi (moteurs.ANGLE_MAX_DEG sur le Pi)"}
+  },
+  "humain": {
+    "_": "adversaire à règles ; en auto-jeu, l'adversaire utilise les réglages du robot",
+    "translation_v_max_mm_s":  {"valeur": 2500.0,  "mesure": false, "variation": [1500.0, 3000.0]},
+    "translation_a_max_mm_s2": {"valeur": 40000.0, "mesure": false, "variation": [25000.0, 50000.0]},
+    "rotation_w_max_rad_s":    {"valeur": 60.0,    "mesure": false, "variation": [40.0, 80.0]},
+    "rotation_a_max_rad_s2":   {"valeur": 3000.0,  "mesure": false, "variation": [1500.0, 4000.0]}
+  },
+  "camera": {
+    "_": "caméra SOUS le terrain : les joueurs ne cachent pas la balle",
+    "retard_s":             {"valeur": 0.035, "mesure": false, "variation": [0.025, 0.060]},
+    "bruit_mm":             {"valeur": 1.5,   "mesure": false, "variation": [0.5, 3.0]},
+    "perte_image":          {"valeur": 0.03,  "mesure": false, "variation": [0.0, 0.08]},
+    "bruit_adversaires_mm": {"valeur": 3.0,   "mesure": false, "variation": [1.0, 6.0]},
+    "perte_adversaires":    {"valeur": 0.06,  "mesure": false, "variation": [0.0, 0.15]}
+  }
+}
